@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Taalkaart · video</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#FBF8F3">
+<link rel="icon" href="../favicon.png">
+<link rel="stylesheet" href="../style.css?v=5">
+<style>
+  .speler{width:100%;max-width:420px;display:block;margin:0 auto;border-radius:18px;background:#FBF8F3;box-shadow:0 6px 24px rgba(31,42,68,.12)}
+  .terug{text-align:center;color:var(--zacht);margin:18px 0 32px}
+</style>
+</head>
+<body>
+<!-- Grammaticavideo's voor de app (Jules, 29/11/2026): de app opent taalkaart.be/video/?v=<id> -->
+<header class="kop"><div class="wrap">
+  <a class="merk" href="../"><img src="../img/logo.png" alt=""><b>Taalkaart</b></a>
+</div></header>
+<main><div class="wrap" style="max-width:520px">
+  <h1 id="titel" style="margin:.2em 0 .5em;text-align:center">Grammatica</h1>
+  <video id="video" class="speler" controls playsinline preload="metadata"></video>
+  <p class="terug">Klaar? Ga terug naar de app Taalkaart.</p>
+</div></main>
+<script>
+  var VIDEOS = {
+    "zinsstructuur": "Zinsstructuur: normaal en inversie",
+    "perfectum": "Het perfectum",
+    "want-omdat": "Want en omdat"
+  };
+  var id = new URLSearchParams(location.search).get("v");
+  if (!VIDEOS[id]) id = "zinsstructuur";
+  document.getElementById("titel").textContent = VIDEOS[id];
+  document.title = "Taalkaart · " + VIDEOS[id];
+  var v = document.getElementById("video");
+  v.poster = id + ".jpg";
+  v.src = id + ".mp4";
+</script>
+<script src="../meten.js?v=2" defer></script>
+</body>
+</html>
