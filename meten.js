@@ -24,12 +24,13 @@
     if (/^(taalkaart|intent):/.test(href)) return "open-app";
     if (/^mailto:/.test(href)) return "mail";
     if (/\.pdf($|\?)/.test(href)) return "fiche";
+    if (/\.mp4($|\?)/.test(href)) return "video-download";
     return null;
   }
   document.addEventListener("click", function (e) {
     var a = e.target && e.target.closest ? e.target.closest("a[href]") : null;
     var d = a && doel(a.getAttribute("href") || "");
-    if (d) posthog.capture("site_klik", { doel: d, pagina: location.pathname });
+    if (d) posthog.capture("site_klik", { doel: d, pagina: location.pathname, video: d === "video-download" ? (a.getAttribute("href") || "").split("/").pop() : undefined });
   }, true);
   var gestart = {};
   function video(naam, e) {
