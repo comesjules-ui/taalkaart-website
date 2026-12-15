@@ -1,0 +1,58 @@
+name: Bing en andere zoekmachines verwittigen (IndexNow)
+
+# Na elke push naar main: de gewijzigde pagina's uit sitemap.xml doorgeven aan IndexNow
+# (Bing, Yandex, Seznam, Naver). Google doet niet mee; daarvoor is Search Console.
+on:
+  push:
+    branches: [main]
+    paths: ['**.html', 'sitemap.xml']
+  workflow_dispatch:
+    inputs:
+      alles:
+        description: "Alle pagina's uit de sitemap doorgeven"
+        type: boolean
+        default: false
+
+jobs:
+  indexnow:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - name: Wacht tot GitHub Pages bijgewerkt is
+        run: sleep 90
+      - name: Gewijzigde pagina's doorgeven
+        env:
+          KEY: 68808961056ed12815d4445d9e6a042d
+          ALLES: ${{ inputs.alles }}
+          VOOR: ${{ github.event.before }}
+        run: |
+          python3 - <<'PY'
+          import json, os, re, subprocess, urllib.request
+          sitemap = re.findall(r"<loc>([^<]+)</loc>", open("sitemap.xml", encoding="utf-8").read())
+          if os.environ.get("ALLES") == "true" or not os.environ.get("VOOR") or set(os.environ["VOOR"]) == {"0"}:
+              urls = sitemap
+          else:
+              try:
+                  diff = subprocess.run(["git", "diff", "--name-only", os.environ["VOOR"], "HEAD"],
+                                        capture_output=True, text=True, check=True).stdout.split()
+              except subprocess.CalledProcessError:
+                  diff = subprocess.run(["git", "diff", "--name-only", "HEAD~1", "HEAD"],
+                                        capture_output=True, text=True).stdout.split()
+              def naar_url(pad):
+                  if pad.endswith("index.html"):
+                      pad = pad[: -len("index.html")]
+                  return "https://taalkaart.be/" + pad
+              urls = [u for u in (naar_url(p) for p in diff) if u in sitemap]
+          if not urls:
+              print("Geen pagina's uit de sitemap gewijzigd.")
+              raise SystemExit(0)
+          body = json.dumps({"host": "taalkaart.be", "key": os.environ["KEY"],
+                             "keyLocation": f"https://taalkaart.be/{os.environ['KEY']}.txt",
+                             "urlList": urls}).encode()
+          req = urllib.request.Request("https://api.indexnow.org/indexnow", data=body,
+                                       headers={"Content-Type": "application/json; charset=utf-8"})
+          with urllib.request.urlopen(req) as r:
+              print(r.status, "doorgegeven:", *urls, sep="\n  ")
+          PY
