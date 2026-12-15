@@ -138,3 +138,55 @@ video.breed{width:100%;height:auto;border-radius:18px;margin-top:8px;background:
 }
 
 @media (max-width:400px){.merk b{display:none}}
+
+/* ---- Gratis proeftests: quiz en standaardtest (15/12/2026) ---- */
+.wrap.smal{max-width:760px}
+.proef .held{padding-bottom:16px}
+.leestekst{margin:0 0 48px}
+.leestekst h2{margin:12px 0 14px}
+.papier{background:var(--kaart);border:1px solid var(--lijn);border-radius:18px;padding:20px 22px;margin:0 0 22px;box-shadow:0 6px 18px rgba(31,42,68,.06)}
+.papier p{margin:0 0 10px}
+.papier p:last-child{margin:0}
+.papier ul.prijzen{margin:0 0 12px;padding-left:20px}
+.vraag{background:var(--kaart);border:1px solid var(--lijn);border-radius:18px;padding:18px 20px;margin:0 0 14px}
+.vkop{display:flex;gap:16px;align-items:center}
+.vbeeld{width:96px;height:96px;border-radius:14px;flex:none;object-fit:contain;background:#fff}
+.vtekst{font-weight:700;font-size:18px;margin:0 0 12px}
+.vkop .vtekst{margin:0 0 8px}
+.nr{display:inline-flex;width:28px;height:28px;border-radius:50%;background:var(--inkt);color:#fff;align-items:center;justify-content:center;font-size:14px;margin-right:10px;vertical-align:1px}
+.luister{font:inherit;font-weight:700;font-size:14px;border-radius:999px;padding:6px 14px;border:2px solid var(--lijn);background:var(--creme);color:var(--inkt);cursor:pointer;margin-bottom:12px}
+.keuzes{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.keuzes button{font:inherit;font-size:17px;text-align:left;border-radius:14px;padding:12px 14px;border:2px solid var(--lijn);background:var(--creme);color:var(--inkt);cursor:pointer;min-height:52px}
+.keuzes.beelden button,.keuzes.vlaggen button{display:flex;justify-content:center;align-items:center;padding:10px}
+.keuzes.beelden{grid-template-columns:repeat(3,1fr)}
+.keuzes.beelden img{width:100%;max-width:150px;height:auto;border-radius:10px}
+.keuzes.vlaggen svg{width:90px;height:60px;border-radius:4px}
+.keuzes button:disabled{cursor:default;opacity:.55}
+.keuzes button.goed{border-color:var(--groen);background:var(--groenzacht);opacity:1}
+.keuzes button.fout{border-color:#C0392B;background:#F8DEDA;opacity:1}
+.feedback{margin:12px 0 0;border-radius:12px;padding:10px 14px;font-size:16px}
+.feedback.goed{background:var(--groenzacht);color:var(--groen)}
+.feedback.fout{background:#F8DEDA;color:#8E2A1F}
+.uitslag{background:var(--inkt);color:#fff;border-radius:22px;padding:28px;margin:28px 0 0;text-align:center}
+.uitslag .score{font-size:26px;margin:0 0 8px}
+.uitslag p{color:#E2E6EF}
+.uitslag .knop{border:0;font:inherit;font-weight:700;cursor:pointer;margin-top:8px}
+.uitleg-box{background:var(--kaart);border:1px solid var(--lijn);border-radius:14px;padding:14px 18px;margin:0 0 32px}
+.uitleg-box summary{font-weight:700;cursor:pointer}
+.uitleg-box p{color:var(--zacht);margin:10px 0 0}
+@media (prefers-color-scheme: dark){
+  .keuzes button.fout,.feedback.fout{background:#3A2220;color:#F2B8B0}
+  .vbeeld{background:#fff}
+}
+@media (max-width:520px){
+  .keuzes{grid-template-columns:1fr}
+  .keuzes.beelden,.keuzes.vlaggen{grid-template-columns:1fr 1fr 1fr}
+  .keuzes.vlaggen{grid-template-columns:1fr 1fr}
+  .vbeeld{width:72px;height:72px}
+  footer nav{flex-wrap:wrap;gap:10px 16px}
+}
+@media (hover:hover) and (pointer:fine){
+  .keuzes button:not(:disabled):hover{border-color:var(--zacht)}
+}
+.proef .held{padding-bottom:0}
+.proef .held + section{padding-top:20px}

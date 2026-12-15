@@ -16,6 +16,8 @@
     respect_dnt: true
   });
   posthog.register({ bron: "website" });
+  // Eigen link per kanaal (15/12/2026): taalkaart.be/?bron=klascement, ?bron=flyer, ...
+  try { var kanaal = new URLSearchParams(location.search).get("bron"); if (kanaal) posthog.register({ kanaal: kanaal.slice(0, 40) }); } catch (e) {}
 
   function doel(href) {
     if (/testflight\.apple\.com\/join/.test(href)) return "testflight";

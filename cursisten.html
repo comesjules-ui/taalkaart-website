@@ -7,6 +7,10 @@
 <meta name="description" content="Een korte video in het Nederlands, Engels of Frans: hoe je met Taalkaart oefent.">
 <meta name="theme-color" content="#FBF8F3">
 <link rel="canonical" href="https://taalkaart.be/cursisten.html">
+<link rel="alternate" hreflang="nl" href="https://taalkaart.be/cursisten.html">
+<link rel="alternate" hreflang="fr" href="https://taalkaart.be/fr/">
+<link rel="alternate" hreflang="en" href="https://taalkaart.be/en/">
+<link rel="alternate" hreflang="x-default" href="https://taalkaart.be/cursisten.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Taalkaart voor cursisten: zo werkt de app">
 <meta property="og:description" content="Een korte video in het Nederlands, Engels of Frans: hoe je met Taalkaart oefent.">
@@ -15,7 +19,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.png">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
-<link rel="stylesheet" href="style.css?v=5">
+<link rel="stylesheet" href="style.css?v=6">
 </head>
 <body>
 <header class="kop"><div class="wrap">
@@ -60,6 +64,7 @@
     <li>Vragen? Vraag het aan je leerkracht.</li>
   </ul>
   <p class="status" style="margin-top:24px">Taalkaart is in testfase. Je krijgt de app via je leerkracht.</p>
+  <div class="knoppen" style="margin-top:20px"><a class="knop" href="quiz-belgie.html">Speel de quiz over België</a><a class="knop zacht" href="standaardtest-oefenen.html">Oefen voor de standaardtest</a></div>
   <!-- LATER (commercieel): links naar de App Store en Google Play.
   <div class="winkels">
     <a href="#">Download in de App Store</a>
@@ -71,7 +76,7 @@
 
 <footer><div class="wrap">
   <span>© 2026 Jules Comes · Taalkaart</span>
-  <nav><a href="hulp.html">Hulp</a><a href="privacy.html">Privacy</a><a href="mailto:info@taalkaart.be">info@taalkaart.be</a></nav>
+  <nav><a href="quiz-belgie.html">Quiz over België</a><a href="standaardtest-oefenen.html">Standaardtest oefenen</a><a href="fr/" hreflang="fr">Français</a><a href="en/" hreflang="en">English</a><a href="hulp.html">Hulp</a><a href="privacy.html">Privacy</a><a href="mailto:info@taalkaart.be">info@taalkaart.be</a></nav>
 </div></footer>
 <script>
   const v = document.getElementById('video');
@@ -81,6 +86,6 @@
     v.play().catch(() => {});
   }));
 </script>
-<script src="meten.js?v=2" defer></script>
+<script src="meten.js?v=3" defer></script>
 </body>
 </html>
