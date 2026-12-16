@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Taalkaart voor cursisten: zo werkt de app</title>
-<meta name="description" content="Een korte video in het Nederlands, Engels, Frans, Spaans of Arabisch: hoe je met Taalkaart oefent.">
+<meta name="description" content="Een korte video in het Nederlands, Engels, Frans, Spaans, Arabisch of Oekraïens: hoe je met Taalkaart oefent.">
 <meta name="theme-color" content="#FBF8F3">
 <link rel="canonical" href="https://taalkaart.be/cursisten.html">
 <link rel="alternate" hreflang="nl" href="https://taalkaart.be/cursisten.html">
@@ -13,7 +13,7 @@
 <link rel="alternate" hreflang="x-default" href="https://taalkaart.be/cursisten.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Taalkaart voor cursisten: zo werkt de app">
-<meta property="og:description" content="Een korte video in het Nederlands, Engels, Frans, Spaans of Arabisch: hoe je met Taalkaart oefent.">
+<meta property="og:description" content="Een korte video in het Nederlands, Engels, Frans, Spaans, Arabisch of Oekraïens: hoe je met Taalkaart oefent.">
 <meta property="og:url" content="https://taalkaart.be/cursisten.html">
 <meta property="og:image" content="https://taalkaart.be/img/delen.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -40,6 +40,7 @@
       <button data-taal="fr" aria-pressed="false">Français</button>
       <button data-taal="es" aria-pressed="false" lang="es">Español</button>
       <button data-taal="ar" aria-pressed="false" lang="ar" dir="rtl">العربية</button>
+      <button data-taal="uk" aria-pressed="false" lang="uk">Українська</button>
     </div>
   </div>
   <video id="video" class="tel video" controls playsinline preload="metadata" poster="video/instructie-poster.jpg?v=10" width="720" height="1280">
@@ -84,7 +85,7 @@
   const v = document.getElementById('video');
   document.querySelectorAll('.talen button').forEach(b => b.addEventListener('click', () => {
     document.querySelectorAll('.talen button').forEach(x => x.setAttribute('aria-pressed', x === b));
-    v.src = 'video/instructie-' + b.dataset.taal + '.mp4?v=' + (b.dataset.taal === 'es' || b.dataset.taal === 'ar' ? '11' : '10');
+    v.src = 'video/instructie-' + b.dataset.taal + '.mp4?v=' + (['es', 'ar', 'uk'].includes(b.dataset.taal) ? '11' : '10');
     v.play().catch(() => {});
   }));
 </script>
