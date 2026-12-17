@@ -43,6 +43,8 @@
     var o;
     if (soort === 'standaardtest') {
       o = juist * 2 >= totaal ? 'Goed zo! Je hebt minstens de helft juist: geslaagd voor deze proeftest.' : 'Nog niet de helft juist. Lees de teksten nog eens rustig en probeer opnieuw.';
+    } else if (soort === 'woorden') {
+      o = juist === totaal ? 'Super! Je kent alle woorden.' : juist >= 6 ? 'Goed bezig! Probeer nog eens voor alles juist.' : 'Luister nog eens rustig en probeer opnieuw.';
     } else {
       o = juist >= 8 ? 'Knap! Jij kent België goed.' : juist >= 5 ? 'Goed bezig! Je kent al veel over België.' : 'Probeer het nog eens. Je leert veel bij!';
     }
