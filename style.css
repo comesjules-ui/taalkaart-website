@@ -205,3 +205,16 @@ section.licht .deel{background:var(--creme)}
 /* oefeningen per thema: vier beelden, twee per rij (17/12/2026) */
 .keuzes.beelden.vier{grid-template-columns:1fr 1fr}
 .keuzes.beelden.vier img{background:#fff;max-width:170px}
+/* ---- Overzicht per thema (17/12/2026) ---- */
+.themaraster{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.themakaart{display:flex;flex-direction:column;gap:4px;text-decoration:none;color:var(--inkt);background:var(--kaart);border:1px solid var(--lijn);border-radius:18px;padding:18px 20px}
+.themakaart:hover{border-color:var(--oranje)}
+.themakaart .nr{display:inline-flex;width:30px;height:30px;border-radius:50%;background:var(--oranjezacht);color:var(--oranje);font-weight:800;font-size:15px;align-items:center;justify-content:center;margin-bottom:6px}
+.themakaart b{font-size:18px}
+.themakaart small{color:var(--zacht);font-size:15px}
+/* ---- Taalknoppen: zes talen, op een gsm onder het logo (17/12/2026) ---- */
+.kop nav.talennav{flex-wrap:wrap;justify-content:flex-end;row-gap:6px}
+@media (max-width:820px){
+  .kop .wrap:has(.talennav){flex-wrap:wrap}
+  .kop nav.talennav{width:100%;justify-content:flex-start;gap:8px 14px}
+}
