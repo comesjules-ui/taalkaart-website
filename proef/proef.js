@@ -9,6 +9,12 @@
     try { if (window.posthog && posthog.capture) posthog.capture(naam, Object.assign({ proef: soort, pagina: location.pathname }, extra || {})); } catch (e) {}
   }
   var speler = null;
+  // Het geluidje van een juist antwoord, hetzelfde als in de app (Jules, 18/12/2026).
+  var goedGeluid = null;
+  try { goedGeluid = new Audio('proef/goed.mp3'); goedGeluid.preload = 'auto'; } catch (e) {}
+  function speelGoed() {
+    try { if (!goedGeluid) return; goedGeluid.currentTime = 0; var p = goedGeluid.play(); if (p && p.catch) p.catch(function () {}); } catch (e) {}
+  }
   document.querySelectorAll('.luister').forEach(function (b) {
     b.addEventListener('click', function () {
       try { if (speler) speler.pause(); speler = new Audio(b.getAttribute('data-audio')); speler.play(); } catch (e) {}
@@ -29,7 +35,7 @@
         fb.querySelector('.oordeel').textContent = ok ? 'Juist!' : 'Niet juist.';
         var u = fb.querySelector('[data-alleenfout]');
         if (u && ok) u.hidden = true;
-        if (ok) juist++;
+        if (ok) { juist++; speelGoed(); }
         klaar++;
         if (klaar === 1) meet('site_proef_start');
         if (klaar === totaal) einde();
