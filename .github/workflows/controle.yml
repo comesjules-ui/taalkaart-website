@@ -1,0 +1,13 @@
+# Controle bij elke push: dode links, de sitemap, de taalversies, verborgen pagina's (19/12/2026).
+name: Controle
+on:
+  push:
+  pull_request:
+jobs:
+  controle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - name: Links, sitemap en taalversies
+        run: python3 .github/controle.py
