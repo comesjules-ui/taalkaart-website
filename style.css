@@ -153,8 +153,20 @@ video.breed{width:100%;height:auto;border-radius:18px;margin-top:8px;background:
 .vbeeld{width:96px;height:96px;border-radius:14px;flex:none;object-fit:contain;background:#fff}
 .vtekst{font-weight:700;font-size:18px;margin:0 0 12px}
 .vkop .vtekst{margin:0 0 8px}
-.nr{display:inline-flex;width:28px;height:28px;border-radius:50%;background:var(--inkt);color:#fff;align-items:center;justify-content:center;font-size:14px;margin-right:10px;vertical-align:1px}
-.luister{font:inherit;font-weight:700;font-size:14px;border-radius:999px;padding:6px 14px;border:2px solid var(--lijn);background:var(--creme);color:var(--inkt);cursor:pointer;margin-bottom:12px}
+.nr{display:inline-flex;width:28px;height:28px;border-radius:50%;background:var(--inkt);color:var(--creme);align-items:center;justify-content:center;font-size:14px;margin-right:10px;vertical-align:1px}
+/* De knop Luister (Jules, 19/12/2026): duidelijk een geluidsfragment: oranje, met een ronde afspeelknop; tijdens het spelen bewegende balkjes */
+.luister{font:inherit;font-weight:800;font-size:18px;display:inline-flex;align-items:center;gap:12px;border-radius:999px;padding:8px 22px 8px 8px;border:0;background:var(--oranje);color:#fff;cursor:pointer;margin-bottom:14px;box-shadow:0 3px 0 rgba(0,0,0,.18)}
+.luister:hover{filter:brightness(1.06)}
+.luister:active{transform:translateY(2px);box-shadow:0 1px 0 rgba(0,0,0,.18)}
+.luister .rond{width:44px;height:44px;border-radius:50%;background:#fff;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.luister .rond svg{width:20px;height:20px;fill:var(--oranje);margin-left:3px}
+.luister .balkjes{display:none;align-items:flex-end;gap:3px;height:20px}
+.luister .balkjes i{width:4px;background:var(--oranje);border-radius:2px;animation:luisterbalk .7s ease-in-out infinite}
+.luister .balkjes i:nth-child(1){height:8px}.luister .balkjes i:nth-child(2){height:18px;animation-delay:.15s}.luister .balkjes i:nth-child(3){height:12px;animation-delay:.3s}.luister .balkjes i:nth-child(4){height:16px;animation-delay:.45s}
+.luister.speelt .rond svg{display:none}.luister.speelt .balkjes{display:inline-flex}
+@keyframes luisterbalk{0%,100%{transform:scaleY(.45)}50%{transform:scaleY(1)}}
+.luister .balkjes i{transform-origin:bottom}
+@media (prefers-reduced-motion:reduce){.luister .balkjes i{animation:none}}
 .keuzes{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .keuzes button{font:inherit;font-size:17px;text-align:left;border-radius:14px;padding:12px 14px;border:2px solid var(--lijn);background:var(--creme);color:var(--inkt);cursor:pointer;min-height:52px}
 .keuzes.beelden button,.keuzes.vlaggen button{display:flex;justify-content:center;align-items:center;padding:10px}

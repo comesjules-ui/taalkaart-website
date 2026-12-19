@@ -17,7 +17,15 @@
   }
   document.querySelectorAll('.luister').forEach(function (b) {
     b.addEventListener('click', function () {
-      try { if (speler) speler.pause(); speler = new Audio(b.getAttribute('data-audio')); speler.play(); } catch (e) {}
+      try {
+        if (speler) speler.pause();
+        document.querySelectorAll('.luister.speelt').forEach(function (x) { x.classList.remove('speelt'); });
+        speler = new Audio(b.getAttribute('data-audio'));
+        var klaar = function () { b.classList.remove('speelt'); };
+        speler.addEventListener('ended', klaar); speler.addEventListener('pause', klaar); speler.addEventListener('error', klaar);
+        b.classList.add('speelt');
+        var p = speler.play(); if (p && p.catch) p.catch(klaar);
+      } catch (e) {}
     });
   });
   vragen.forEach(function (v) {
