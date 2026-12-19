@@ -44,6 +44,11 @@
       <button data-taal="es" aria-pressed="false" lang="es">Español</button>
       <button data-taal="ar" aria-pressed="false" lang="ar" dir="rtl">العربية</button>
       <button data-taal="uk" aria-pressed="false" lang="uk">Українська</button>
+      <button data-taal="tr" aria-pressed="false" lang="tr">Türkçe</button>
+      <button data-taal="pl" aria-pressed="false" lang="pl">Polski</button>
+      <button data-taal="pt" aria-pressed="false" lang="pt">Português</button>
+      <button data-taal="it" aria-pressed="false" lang="it">Italiano</button>
+      <button data-taal="fa" aria-pressed="false" lang="fa" dir="rtl">فارسی</button>
     </div>
   </div>
   <video id="video" class="tel video" controls playsinline preload="metadata" poster="video/instructie-poster.jpg?v=10" width="720" height="1280">
@@ -88,7 +93,7 @@
   const v = document.getElementById('video');
   document.querySelectorAll('.talen button').forEach(b => b.addEventListener('click', () => {
     document.querySelectorAll('.talen button').forEach(x => x.setAttribute('aria-pressed', x === b));
-    v.src = 'video/instructie-' + b.dataset.taal + '.mp4?v=' + (['es', 'ar', 'uk'].includes(b.dataset.taal) ? '11' : '10');
+    v.src = 'video/instructie-' + b.dataset.taal + '.mp4?v=' + (['nl', 'en', 'fr'].includes(b.dataset.taal) ? '10' : '11');
     v.play().catch(() => {});
   }));
 </script>
