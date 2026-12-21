@@ -234,3 +234,4 @@ section.licht .deel{background:var(--creme)}
   .kop .wrap:has(.talennav){flex-wrap:wrap}
   .kop nav.talennav{width:100%;justify-content:flex-start;gap:8px 14px}
 }
+.aanvraag{margin-top:22px;text-align:center}
