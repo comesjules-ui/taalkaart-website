@@ -21,8 +21,12 @@
 </div></main>
 <script>
 var n=(new URLSearchParams(location.search).get('k')||'').replace(/[^\p{L}\p{N} -]/gu,'').trim().slice(0,30);
-if(n){document.getElementById('klas').textContent='Klas van '+n;
-  ['ios','and'].forEach(function(id){var a=document.getElementById(id);a.href=a.getAttribute('href')+'?klas='+encodeURIComponent(n);});}
+// een klascode van een leraar (26/12/2026): klas.html?code=ABCD-EFGH&k=Sofie
+var c=(new URLSearchParams(location.search).get('code')||'').toUpperCase().replace(/[^A-HJKMNP-Z2-9-]/g,'').slice(0,9);
+if(!/^[A-HJKMNP-Z2-9]{4}-[A-HJKMNP-Z2-9]{4}$/.test(c)) c='';
+if(n) document.getElementById('klas').textContent='Klas van '+n;
+if(n||c){var q=[];if(n)q.push('klas='+encodeURIComponent(n));if(c)q.push('code='+encodeURIComponent(c));
+  ['ios','and'].forEach(function(id){var a=document.getElementById(id);a.href=a.getAttribute('href')+'?'+q.join('&');});}
 // meteen naar de juiste pagina
 var ua=navigator.userAgent;
 if(/Android/i.test(ua)) location.replace(document.getElementById('and').href);

@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Taalkaart voor leraren</title>
+<meta name="theme-color" content="#FBF8F3">
+<link rel="icon" href="../favicon.png">
+<link rel="stylesheet" href="../style.css?v=12">
+<link rel="stylesheet" href="leraren.css?v=2">
+</head>
+<body>
+<header class="kop"><div class="wrap">
+  <a class="merk" href="../"><img src="../img/logo.png" alt=""><b>Taalkaart</b></a>
+  <nav><a href="../leraren.html">Leraren</a><a href="../in-de-klas.html">In de klas</a><a href="../hulp.html">Hulp</a></nav>
+</div></header>
+
+<main><section><div class="wrap smal">
+  <span class="label">Voor leraren</span>
+  <h1 id="kop" style="font-size:clamp(30px,4.5vw,44px)">Taalkaart in je klas</h1>
+  <div id="melding" class="melding" role="status" hidden></div>
+
+  <!-- ── Niet aangemeld ─────────────────────────────────────────────────────────────── -->
+  <div id="v-start" hidden>
+    <p class="lead">Vraag gratis een account aan. Dan maak je een klas met een QR-code voor je cursisten, je ziet hoeveel je klas oefent, en je krijgt lesmateriaal per thema.</p>
+    <div class="uitleg">
+      <p><strong>Dit account is alleen voor leraren Nederlands (NT2).</strong> We kijken elke aanvraag na. Je krijgt zo snel mogelijk een antwoord.</p>
+      <p>Ben je cursist? Je hebt geen account nodig. Vraag de QR-code aan je leerkracht.</p>
+    </div>
+    <div class="tabs" role="tablist">
+      <button type="button" role="tab" id="tab-nieuw" aria-selected="true">Account aanvragen</button>
+      <button type="button" role="tab" id="tab-in" aria-selected="false">Aanmelden</button>
+    </div>
+
+    <form id="f-nieuw" class="paneel">
+      <label for="n-naam">Je naam</label>
+      <input id="n-naam" type="text" required minlength="2" maxlength="80" autocomplete="name">
+      <label for="n-email">E-mailadres</label>
+      <input id="n-email" type="email" required autocomplete="email" aria-describedby="n-email-tip">
+      <p id="n-email-tip" class="klein tip">Gebruik als het kan het e-mailadres van je school. Dan kunnen we je aanvraag sneller nakijken.</p>
+      <label for="n-ww">Wachtwoord (minstens 8 tekens)</label>
+      <input id="n-ww" type="password" required minlength="8" autocomplete="new-password">
+      <label for="n-school">School of organisatie</label>
+      <input id="n-school" type="text" required minlength="2" maxlength="120" autocomplete="organization">
+      <label for="n-bericht">Waar en aan wie geef je les?</label>
+      <textarea id="n-bericht" required minlength="10" maxlength="600" rows="3" placeholder="bv. Ik geef les aan een klas 1.1 op dinsdagavond in een centrum voor volwassenen."></textarea>
+      <label for="n-niveau">Welk niveau geef je? <span class="klein">(niet verplicht)</span></label>
+      <select id="n-niveau">
+        <option value="">Kies …</option>
+        <option>A1</option><option>A2</option><option>B1</option><option>B2</option>
+        <option value="Standaardtest">Standaardtest</option><option>Andere</option>
+      </select>
+      <label class="vink"><input id="n-ok" type="checkbox" required><span>Ik las het <a href="../privacy.html" target="_blank" rel="noopener">privacybeleid</a>.</span></label>
+      <div class="rij"><button class="knop" type="submit">Verstuur mijn aanvraag</button></div>
+      <p class="klein">Je krijgt eerst een e-mail om je e-mailadres te bevestigen. Daarna kijken we je aanvraag na en krijg je zo snel mogelijk een antwoord. Is je aanvraag goedgekeurd? Dan meld je je aan en maak je je klassen, met de QR-codes voor je cursisten. Het account is gratis.</p>
+    </form>
+
+    <form id="f-in" class="paneel" hidden>
+      <label for="i-email">E-mailadres</label>
+      <input id="i-email" type="email" required autocomplete="email">
+      <label for="i-ww">Wachtwoord</label>
+      <input id="i-ww" type="password" required autocomplete="current-password">
+      <div class="rij"><button class="knop" type="submit">Aanmelden</button><button class="link" type="button" id="vergeten">Wachtwoord vergeten?</button></div>
+    </form>
+  </div>
+
+  <!-- ── Nieuw wachtwoord (na de link uit de mail) ──────────────────────────────────── -->
+  <form id="v-wachtwoord" class="paneel" hidden>
+    <h2>Kies een nieuw wachtwoord</h2>
+    <label for="w-ww">Nieuw wachtwoord (minstens 8 tekens)</label>
+    <input id="w-ww" type="password" required minlength="8" autocomplete="new-password">
+    <div class="rij"><button class="knop" type="submit">Bewaar</button></div>
+  </form>
+
+  <!-- ── Aangemeld, maar nog niet goedgekeurd ──────────────────────────────────────── -->
+  <div id="v-wacht" class="paneel" hidden>
+    <h2 id="wacht-kop">We kijken je aanvraag na</h2>
+    <p id="wacht-tekst">Bedankt. Taalkaart voor leraren is alleen voor leraren Nederlands. Daarom kijken we elke aanvraag na. Je krijgt zo snel mogelijk een antwoord. Daarna maak je hier je klassen, met de QR-codes voor je cursisten.</p>
+    <p><button class="link" type="button" id="uitloggen2">Afmelden</button></p>
+  </div>
+
+  <!-- ── Aangemeld ──────────────────────────────────────────────────────────────────── -->
+  <div id="v-mijn" hidden>
+    <p class="lead" id="welkom"></p>
+
+    <div class="paneel" id="p-stappen">
+      <h2>Zo begin je</h2>
+      <ol class="stappen">
+        <li data-stap="klas"><b>Maak een klas.</b> Je krijgt een code en een QR-code. Hieronder, bij Je klassen.</li>
+        <li data-stap="eigen"><b>Zet Taalkaart op je eigen gsm.</b> Met je eigen code staan alle thema's van A1 open, zo kan je alles tonen. Hieronder, bij Op je eigen gsm.</li>
+        <li><b>Toon de QR-code in de les.</b> Op het bord of op papier (A4). De cursisten scannen, installeren de app en tikken op Open Taalkaart. Reken op 15 minuten de eerste keer.</li>
+        <li><b>Oefen samen een eerste keer.</b> Kies het thema van je les en laat de cursisten één onderdeel maken. Thuis oefenen ze verder.</li>
+      </ol>
+      <p class="klein">Meer tips, video's en lesideeën: <a href="../in-de-klas.html">Taalkaart in je klas</a> · <a href="../v-vmuapl36/">video's per thema</a> om in de les te tonen.</p>
+    </div>
+
+    <div class="paneel">
+      <h2>Je klassen</h2>
+      <p class="klein">Een klas krijgt een eigen code. De cursisten zien "Klas van …" met de naam die je hier kiest: je voornaam, eventueel met een dag. Geen naam van een school of een plaats. De code werkt tot en met 16 februari 2027.</p>
+      <form id="f-klas" class="rij">
+        <input id="klasnaam" type="text" required maxlength="40" placeholder="bv. Sofie of Sofie dinsdag" style="flex:1;min-width:200px">
+        <button class="knop" type="submit">Maak een klas</button>
+      </form>
+      <div class="tabelwrap"><table>
+        <thead><tr><th>Klas</th><th>Code</th><th>Toestellen</th><th></th></tr></thead>
+        <tbody id="klassen"></tbody>
+      </table></div>
+      <p class="klein" id="geen-klassen" hidden>Nog geen klassen.</p>
+      <div id="qr-paneel" class="qrbox" hidden>
+        <div id="qr-beeld"></div>
+        <div>
+          <p class="label" id="qr-klas"></p>
+          <p class="code" id="qr-code"></p>
+          <p class="klein">De cursisten scannen deze QR-code met de camera van hun gsm.</p>
+          <p class="rij"><a class="knop" id="qr-a4" target="_blank" rel="noopener">A4 om af te drukken</a><button class="knop zacht" type="button" id="qr-kopie">Kopieer de link</button></p>
+          <p class="klein" id="qr-link"></p>
+        </div>
+      </div>
+    </div>
+
+    <div class="paneel" id="p-overzicht">
+      <h2>Hoe oefent je klas?</h2>
+      <p class="klein">Zonder namen en nooit per cursist: alleen per klas, en pas vanaf 3 toestellen. De laatste 60 dagen.</p>
+      <div id="overzicht"><p class="klein">Even laden …</p></div>
+    </div>
+
+    <div class="paneel" id="p-lesmateriaal">
+      <h2>Lesmateriaal per thema</h2>
+      <p class="klein">Breng het thema aan in de les zoals jij wil: met de lesfiche, met de bordpresentatie, of met de video. Daarna oefenen de cursisten thuis in Taalkaart. Het blad voor cursisten (A4) geeft de woorden van het thema en wat ze thuis oefenen. Geef de QR-code van de video aan wie hem thuis opnieuw wil bekijken.</p>
+      <div class="tabelwrap"><table>
+        <thead><tr><th>Thema</th><th>Lesfiche</th><th>Bordpresentatie</th><th>Voor cursisten</th><th>Video</th></tr></thead>
+        <tbody id="lesmateriaal"></tbody>
+      </table></div>
+      <p class="klein">Ook: <button class="link" type="button" data-pad="handleiding-leraren.pdf">Handleiding voor leraren (PDF)</button> · <button class="link" type="button" data-pad="standaardtest-lesfiche.pdf">Lesfiche standaardtest (PDF)</button></p>
+    </div>
+
+    <div class="paneel" id="p-lesmateriaal-a2" hidden>
+      <h2>Lesmateriaal A2</h2>
+      <p class="klein">Dezelfde opbouw als A1: de lesfiche voor jou, het blad voor cursisten met de woorden en wat ze thuis oefenen.</p>
+      <div class="tabelwrap"><table>
+        <thead><tr><th>Thema</th><th>Lesfiche</th><th>Bordpresentatie</th><th>Voor cursisten</th></tr></thead>
+        <tbody id="lesmateriaal-a2"></tbody>
+      </table></div>
+    </div>
+
+    <div class="paneel">
+      <h2>Op je eigen gsm</h2>
+      <p class="klein">Scan deze QR-code met je eigen gsm, nadat je Taalkaart installeerde. Je toestel telt dan mee als leraar, apart van je cursisten, en alle thema's van A1 staan open. Deel deze code niet met je cursisten.</p>
+      <div class="qrbox">
+        <div id="eigen-beeld"></div>
+        <div>
+          <p class="code" id="eigen-code">—</p>
+          <p class="rij"><a class="knop" id="eigen-open">Open op deze gsm</a></p>
+        </div>
+      </div>
+    </div>
+
+    <details class="paneel">
+      <summary><b>Je gegevens</b></summary>
+      <form id="f-gegevens">
+        <label for="g-naam">Je naam</label>
+        <input id="g-naam" type="text" required minlength="2" maxlength="80">
+        <label for="g-school">School of organisatie</label>
+        <input id="g-school" type="text" maxlength="120">
+        <label for="g-niveau">Niveau</label>
+        <select id="g-niveau">
+          <option value="">Niet ingevuld</option>
+          <option>A1</option><option>A2</option><option>B1</option><option>B2</option>
+          <option value="Standaardtest">Standaardtest</option><option>Andere</option>
+        </select>
+        <p class="klein">E-mailadres: <span id="g-email"></span></p>
+        <div class="rij"><button class="knop" type="submit">Bewaar</button></div>
+      </form>
+      <hr>
+      <p class="klein">Je account wissen: je gegevens en je klassen zijn dan weg, en de codes van je klassen werken niet meer. Dat kan je niet ongedaan maken.</p>
+      <p><button class="link rood" type="button" id="wis">Wis mijn account</button></p>
+    </details>
+
+    <p><button class="link" type="button" id="uitloggen">Afmelden</button></p>
+  </div>
+</div></section></main>
+
+<footer><div class="wrap">
+  <span>© 2026 Jules Comes · Taalkaart</span>
+  <nav><a href="../privacy.html">Privacy</a><a href="mailto:info@taalkaart.be">info@taalkaart.be</a></nav>
+</div></footer>
+
+<script src="supabase-2.119.0.js"></script>
+<script src="qrcode-1.4.4.js"></script>
+<script src="config.js?v=1"></script>
+<script src="themas.js?v=1"></script>
+<script src="leraren.js?v=2"></script>
+</body>
+</html>

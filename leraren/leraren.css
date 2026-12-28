@@ -1,0 +1,53 @@
+/* Taalkaart voor leraren (26/12/2026) */
+.smal{max-width:760px}
+.paneel{background:var(--kaart);border:1px solid var(--lijn);border-radius:18px;padding:22px;margin:0 0 20px}
+.paneel h2{margin-top:0;font-size:22px}
+details.paneel summary{cursor:pointer;font-size:18px}
+label{display:block;font-weight:600;font-size:15px;margin:12px 0 4px}
+label.vink{font-weight:400;display:flex;gap:8px;align-items:center}
+input[type=text],input[type=email],input[type=password],select,textarea{width:100%;font:inherit;padding:10px 12px;border:1px solid var(--lijn);border-radius:10px;background:var(--creme);color:var(--inkt)}
+button.knop{border:0;cursor:pointer;font:inherit;font-weight:700}
+button.knop[disabled]{opacity:.5;cursor:default}
+.rij{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
+.melding{border-radius:12px;padding:10px 14px;margin:0 0 16px;background:var(--groenzacht);color:var(--inkt)}
+.melding.fout{background:var(--oranjezacht)}
+.tabs{display:flex;gap:8px;margin:18px 0 12px}
+.tabs button{font:inherit;font-weight:700;border:2px solid var(--lijn);background:var(--creme);border-radius:999px;padding:8px 16px;cursor:pointer;color:var(--inkt)}
+.tabs button[aria-selected=true]{border-color:var(--oranje);background:var(--oranjezacht)}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--lijn);vertical-align:middle}
+td.code,.code{font-family:ui-monospace,Menlo,monospace;font-weight:700;letter-spacing:.06em;white-space:nowrap}
+p.code{font-size:28px;margin:4px 0}
+.klein{font-size:14px;color:var(--zacht)}
+button.link{background:none;border:0;color:var(--oranje);font:inherit;font-size:14px;cursor:pointer;padding:0;text-decoration:underline}
+button.link.rood{color:#B3261E}
+.stappen{display:block;padding-left:22px;margin:0;list-style:decimal}
+.stappen li{display:list-item;margin:0 0 10px;padding:0;background:none;border:0}
+.stappen li.af{color:var(--zacht)}
+.stappen li.af b::after{content:" ✓";color:#2E7D32}
+.qrbox{display:flex;gap:18px;flex-wrap:wrap;align-items:center;margin-top:16px}
+.qrbox img,.qrbox svg{width:180px;height:180px;background:#fff;border-radius:12px;padding:8px}
+hr{border:0;border-top:1px solid var(--lijn);margin:18px 0}
+[hidden]{display:none!important}
+@media (max-width:560px){.tabelwrap{overflow-x:auto}}
+.kl{border-top:1px solid var(--lijn);padding-top:16px;margin-top:16px}
+.kl:first-child{border-top:0;margin-top:0;padding-top:0}
+.cijfers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:10px 0}
+.cijfers div{background:var(--creme);border-radius:12px;padding:10px;text-align:center}
+.cijfers b{display:block;font-size:24px}
+.cijfers span{font-size:13px;color:var(--zacht)}
+.staafjes{display:flex;align-items:flex-end;gap:4px;height:70px;margin:8px 0 2px}
+.staafjes div{flex:1;background:var(--oranje);border-radius:4px 4px 0 0;min-height:2px}
+.staafjes div.leeg{background:var(--lijn)}
+.dagen{display:flex;justify-content:space-between;font-size:12px;color:var(--zacht)}
+@media (max-width:560px){.cijfers{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* niet verplicht (Jules, 28/12/2026): school, niveau en de tekst over de klas */
+fieldset.optioneel { border: 1px dashed var(--lijn, #E3DED3); border-radius: 12px; padding: 4px 14px 14px; margin: 14px 0 6px; }
+fieldset.optioneel legend { font-weight: 600; padding: 0 6px; }
+fieldset.optioneel legend .klein { font-weight: 400; }
+
+/* Uitleg boven het aanvraagformulier (Jules, 28/12/2026): alleen voor leraren, geen cursisten */
+.uitleg { background: var(--groenzacht); border-radius: 12px; padding: 12px 16px; margin: 0 0 18px; }
+.uitleg p { margin: 4px 0; }
+p.tip { margin: 4px 0 2px; }
