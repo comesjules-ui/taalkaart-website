@@ -46,3 +46,8 @@ hr{border:0;border-top:1px solid var(--lijn);margin:18px 0}
 fieldset.optioneel { border: 1px dashed var(--lijn, #E3DED3); border-radius: 12px; padding: 4px 14px 14px; margin: 14px 0 6px; }
 fieldset.optioneel legend { font-weight: 600; padding: 0 6px; }
 fieldset.optioneel legend .klein { font-weight: 400; }
+
+/* Uitleg boven het aanvraagformulier (Jules, 28/12/2026): alleen voor leraren, geen cursisten */
+.uitleg { background: var(--groenzacht); border-radius: 12px; padding: 12px 16px; margin: 0 0 18px; }
+.uitleg p { margin: 4px 0; }
+p.tip { margin: 4px 0 2px; }

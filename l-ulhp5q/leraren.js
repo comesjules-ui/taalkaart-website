@@ -118,7 +118,7 @@
     if (data) return data;
     // de eerste keer na de bevestiging: de gegevens uit het formulier
     const m = gebruiker.user_metadata || {};
-    // alleen de naam is verplicht; school, niveau en bericht mogen leeg (Jules, 28/12/2026)
+    // het formulier vraagt naam, school en uitleg (Jules, 28/12/2026 avond); een oudere aanvraag zonder school blijft werken
     const rij = { naam: (m.naam || "").trim(), school: (m.school || "").trim(), niveau: m.niveau || "", bericht: (m.bericht || "").trim() };
     if (rij.naam.length < 2) return null;
     const { error } = await sb.from("leraren").insert(rij);
