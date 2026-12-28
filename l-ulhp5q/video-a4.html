@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Taalkaart · Video van het thema</title>
+<link rel="icon" href="../favicon.png">
+<style>
+  @page{size:A4;margin:14mm}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;color:#1F2A37;margin:0;background:#fff}
+  .blad{max-width:182mm;margin:0 auto;padding:10mm 0;text-align:center}
+  .merk{display:flex;align-items:center;justify-content:center;gap:10px;font-size:28px;font-weight:800}
+  .merk img{width:48px;height:48px}
+  h1{font-size:34px;margin:14px 0 4px}
+  .klas{font-size:22px;color:#555;margin:0 0 10px}
+  #qr img{width:110mm;height:110mm}
+  .code{font-family:ui-monospace,Menlo,monospace;font-size:34px;font-weight:800;letter-spacing:.12em;margin:6px 0 14px}
+  ol{text-align:left;font-size:18px;line-height:1.5;max-width:150mm;margin:0 auto;padding-left:22px}
+  .talen{display:grid;grid-template-columns:1fr 1fr;gap:6mm;text-align:left;font-size:14px;color:#444;max-width:150mm;margin:8mm auto 0}
+  .talen b{display:block;color:#1F2A37}
+  .tot{font-size:14px;color:#555;margin-top:8mm}
+  .knop{display:inline-block;margin:16px 0;padding:10px 18px;border-radius:999px;background:#E07A45;color:#fff;font-weight:700;border:0;font-size:16px;cursor:pointer}
+  @media print{.knop{display:none}}
+</style>
+</head>
+<body>
+<div class="blad">
+  <div class="merk"><img src="../img/logo.png" alt=""><span>Taalkaart</span></div>
+  <h1>Bekijk de video</h1>
+  <p class="klas" id="klas"></p>
+  <div id="qr"></div>
+  <ol>
+    <li>Scan de QR-code met de camera van je gsm.</li>
+    <li>Kijk naar de video. Luister goed.</li>
+    <li>Oefen daarna dit thema in Taalkaart.</li>
+  </ol>
+  <div class="talen">
+    <div lang="fr"><b>Français</b>Scannez le code QR et regardez la vidéo. Ensuite, exercez-vous dans Taalkaart.</div>
+    <div lang="en"><b>English</b>Scan the QR code and watch the video. Then practise this theme in Taalkaart.</div>
+  </div>
+  <button class="knop" type="button" onclick="print()">Afdrukken</button>
+</div>
+<script src="qrcode-1.4.4.js"></script>
+<script src="themas.js?v=1"></script>
+<script>
+(function () {
+  var nr = parseInt(new URLSearchParams(location.search).get("t") || "", 10);
+  var t = (window.TAALKAART_THEMAS || []).filter(function (x) { return x.nr === nr; })[0];
+  if (!t) { document.getElementById("klas").textContent = "Geen geldig thema."; return; }
+  document.getElementById("klas").textContent = "Thema " + t.nr + " · " + t.titel;
+  var q = qrcode(0, "M"); q.addData(window.TAALKAART_VIDEO(t.nr)); q.make();
+  var img = document.createElement("img"); img.src = q.createDataURL(10, 2); img.alt = "QR-code naar de video";
+  document.getElementById("qr").appendChild(img);
+})();
+</script>
+</body>
+</html>

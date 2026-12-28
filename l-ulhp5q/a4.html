@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Taalkaart · QR-code voor de klas</title>
+<link rel="icon" href="../favicon.png">
+<style>
+  @page{size:A4;margin:14mm}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;color:#1F2A37;margin:0;background:#fff}
+  .blad{max-width:182mm;margin:0 auto;padding:10mm 0;text-align:center}
+  .merk{display:flex;align-items:center;justify-content:center;gap:10px;font-size:28px;font-weight:800}
+  .merk img{width:48px;height:48px}
+  h1{font-size:34px;margin:14px 0 4px}
+  .klas{font-size:22px;color:#555;margin:0 0 10px}
+  #qr img{width:110mm;height:110mm}
+  .code{font-family:ui-monospace,Menlo,monospace;font-size:34px;font-weight:800;letter-spacing:.12em;margin:6px 0 14px}
+  ol{text-align:left;font-size:18px;line-height:1.5;max-width:150mm;margin:0 auto;padding-left:22px}
+  .talen{display:grid;grid-template-columns:1fr 1fr;gap:6mm;text-align:left;font-size:14px;color:#444;max-width:150mm;margin:8mm auto 0}
+  .talen b{display:block;color:#1F2A37}
+  .tot{font-size:14px;color:#555;margin-top:8mm}
+  .knop{display:inline-block;margin:16px 0;padding:10px 18px;border-radius:999px;background:#E07A45;color:#fff;font-weight:700;border:0;font-size:16px;cursor:pointer}
+  @media print{.knop{display:none}}
+</style>
+</head>
+<body>
+<div class="blad">
+  <div class="merk"><img src="../img/logo.png" alt=""><span>Taalkaart</span></div>
+  <h1>Oefen Nederlands met Taalkaart</h1>
+  <p class="klas" id="klas"></p>
+  <div id="qr"></div>
+  <p class="code" id="code"></p>
+  <ol>
+    <li>Scan de QR-code met de camera van je gsm.</li>
+    <li>Kies iPhone of Android en installeer Taalkaart.</li>
+    <li>Kom terug naar de pagina en tik op <b>Open Taalkaart</b>.</li>
+    <li>Of tik de code in: Kies je klas › Ik heb een code van mijn leraar.</li>
+  </ol>
+  <div class="talen">
+    <div lang="fr"><b>Français</b>Scannez le code QR, installez Taalkaart et touchez « Ouvrir Taalkaart ».</div>
+    <div lang="en"><b>English</b>Scan the QR code, install Taalkaart and tap “Open Taalkaart”.</div>
+  </div>
+  <p class="tot">Deze code werkt tot en met 16 februari 2027.</p>
+  <button class="knop" type="button" onclick="print()">Afdrukken</button>
+</div>
+<script src="qrcode-1.4.4.js"></script>
+<script src="config.js?v=1"></script>
+<script>
+(function () {
+  var p = new URLSearchParams(location.search);
+  var code = (p.get("code") || "").toUpperCase().replace(/[^A-HJKMNP-Z2-9-]/g, "").slice(0, 9);
+  var naam = (p.get("k") || "").replace(/[^\p{L}\p{N} -]/gu, "").trim().slice(0, 40);
+  if (!/^[A-HJKMNP-Z2-9]{4}-[A-HJKMNP-Z2-9]{4}$/.test(code)) { document.getElementById("code").textContent = "Geen geldige code."; return; }
+  var link = window.TAALKAART_LERAREN.klaspagina + "?code=" + encodeURIComponent(code) + (naam ? "&k=" + encodeURIComponent(naam) : "");
+  document.getElementById("code").textContent = code;
+  if (naam) document.getElementById("klas").textContent = "Klas van " + naam;
+  var q = qrcode(0, "M"); q.addData(link); q.make();
+  var img = document.createElement("img"); img.src = q.createDataURL(10, 2); img.alt = "QR-code";
+  document.getElementById("qr").appendChild(img);
+})();
+</script>
+</body>
+</html>
