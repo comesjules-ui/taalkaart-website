@@ -23,13 +23,9 @@
 
   <!-- ── Niet aangemeld ─────────────────────────────────────────────────────────────── -->
   <div id="v-start" hidden>
-    <p class="lead">Vraag gratis een account aan. Dan maak je een klas met een QR-code voor je cursisten, je ziet hoeveel je klas oefent, en je krijgt lesmateriaal per thema.</p>
-    <div class="uitleg">
-      <p><strong>Dit account is alleen voor leraren Nederlands (NT2).</strong> We kijken elke aanvraag na. Je krijgt zo snel mogelijk een antwoord.</p>
-      <p>Ben je cursist? Je hebt geen account nodig. Vraag de QR-code aan je leerkracht.</p>
-    </div>
+    <p class="lead">Maak gratis een account. Dan maak je een klas met een QR-code voor je cursisten, en je krijgt uitleg over hoe je Taalkaart in de les gebruikt.</p>
     <div class="tabs" role="tablist">
-      <button type="button" role="tab" id="tab-nieuw" aria-selected="true">Account aanvragen</button>
+      <button type="button" role="tab" id="tab-nieuw" aria-selected="true">Account maken</button>
       <button type="button" role="tab" id="tab-in" aria-selected="false">Aanmelden</button>
     </div>
 
@@ -37,23 +33,25 @@
       <label for="n-naam">Je naam</label>
       <input id="n-naam" type="text" required minlength="2" maxlength="80" autocomplete="name">
       <label for="n-email">E-mailadres</label>
-      <input id="n-email" type="email" required autocomplete="email" aria-describedby="n-email-tip">
-      <p id="n-email-tip" class="klein tip">Gebruik als het kan het e-mailadres van je school. Dan kunnen we je aanvraag sneller nakijken.</p>
-      <label for="n-ww">Wachtwoord (minstens 8 tekens)</label>
-      <input id="n-ww" type="password" required minlength="8" autocomplete="new-password">
+      <input id="n-email" type="email" required autocomplete="email">
       <label for="n-school">School of organisatie</label>
       <input id="n-school" type="text" required minlength="2" maxlength="120" autocomplete="organization">
-      <label for="n-bericht">Waar en aan wie geef je les?</label>
-      <textarea id="n-bericht" required minlength="10" maxlength="600" rows="3" placeholder="bv. Ik geef les aan een klas 1.1 op dinsdagavond in een centrum voor volwassenen."></textarea>
-      <label for="n-niveau">Welk niveau geef je? <span class="klein">(niet verplicht)</span></label>
-      <select id="n-niveau">
-        <option value="">Kies …</option>
-        <option>A1</option><option>A2</option><option>B1</option><option>B2</option>
-        <option value="Standaardtest">Standaardtest</option><option>Andere</option>
-      </select>
+      <label for="n-ww">Wachtwoord (minstens 8 tekens)</label>
+      <input id="n-ww" type="password" required minlength="8" autocomplete="new-password">
+      <fieldset class="optioneel">
+        <legend>Vertel kort iets over je klas <span class="klein">(niet verplicht)</span></legend>
+        <label for="n-niveau">Welk niveau geef je?</label>
+        <select id="n-niveau">
+          <option value="">Kies …</option>
+          <option>A1</option><option>A2</option><option>B1</option><option>B2</option>
+          <option value="Standaardtest">Standaardtest</option><option>Andere</option>
+        </select>
+        <label for="n-bericht">Waar en wanneer geef je les, en aan wie?</label>
+        <textarea id="n-bericht" maxlength="600" rows="3" placeholder="bv. Ik geef les aan een klas 1.1 op dinsdagavond in een centrum voor volwassenen."></textarea>
+      </fieldset>
       <label class="vink"><input id="n-ok" type="checkbox" required><span>Ik las het <a href="../privacy.html" target="_blank" rel="noopener">privacybeleid</a>.</span></label>
-      <div class="rij"><button class="knop" type="submit">Verstuur mijn aanvraag</button></div>
-      <p class="klein">Je krijgt eerst een e-mail om je e-mailadres te bevestigen. Daarna kijken we je aanvraag na en krijg je zo snel mogelijk een antwoord. Is je aanvraag goedgekeurd? Dan meld je je aan en maak je je klassen, met de QR-codes voor je cursisten. Het account is gratis.</p>
+      <div class="rij"><button class="knop" type="submit">Maak mijn account</button></div>
+      <p class="klein">Je krijgt een e-mail om je e-mailadres te bevestigen. We kijken je aanvraag na: je krijgt zo snel mogelijk een antwoord. Daarna maak je je klassen, met de QR-codes voor je cursisten. Het account is gratis.</p>
     </form>
 
     <form id="f-in" class="paneel" hidden>
@@ -162,7 +160,7 @@
         <label for="g-naam">Je naam</label>
         <input id="g-naam" type="text" required minlength="2" maxlength="80">
         <label for="g-school">School of organisatie</label>
-        <input id="g-school" type="text" maxlength="120">
+        <input id="g-school" type="text" required minlength="2" maxlength="120">
         <label for="g-niveau">Niveau</label>
         <select id="g-niveau">
           <option value="">Niet ingevuld</option>
@@ -190,6 +188,6 @@
 <script src="qrcode-1.4.4.js"></script>
 <script src="config.js?v=1"></script>
 <script src="themas.js?v=1"></script>
-<script src="leraren.js?v=2"></script>
+<script src="leraren.js?v=3"></script>
 </body>
 </html>
