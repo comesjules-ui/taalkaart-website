@@ -23,7 +23,7 @@
       select() { return q; },
       eq() { return q; },
       async maybeSingle() { await wacht(150); return { data: naam === "leraren" ? lees().rij : null, error: null }; },
-      async insert(rij) { const s = lees(); s.rij = { plan: "gratis", ...rij, status: "wacht" }; zet(s); return { error: null }; },
+      async insert(rij) { const s = lees(); s.rij = { plan: "gratis", ...rij, status: "wacht" }; delete s.meta; zet(s); return { error: null }; },
       update(rij) { const s = lees(); s.rij = { ...s.rij, ...rij }; zet(s); return { eq: () => ok(null) }; },
     };
     return q;
@@ -32,20 +32,20 @@
   const client = {
     auth: {
       async signUp({ options }) {
+        // zoals echt: eerst de mail om het e-mailadres te bevestigen (geen sessie); daarna aanmelden = de aanvraag
         await wacht(300);
-        const s = lees(); s.ingelogd = true; s.rij = null; zet(s);
-        const g = { ...gebruiker(), user_metadata: options && options.data || {} };
-        window.__demoMeta = g.user_metadata;
-        return { data: { user: g, session: { access_token: "demo", user: g } }, error: null };
+        const s = lees(); s.ingelogd = false; s.rij = null; s.meta = (options && options.data) || {}; zet(s);
+        return { data: { user: { ...gebruiker(), user_metadata: s.meta }, session: null }, error: null };
       },
       async signInWithPassword() {
         await wacht(300);
-        const s = lees(); s.ingelogd = true; if (!s.rij) s.rij = begin().rij; zet(s);
+        const s = lees(); s.ingelogd = true; if (!s.rij && !s.meta) s.rij = begin().rij; zet(s);
         return { data: { session: sessie() }, error: null };
       },
       async getSession() {
         const se = sessie();
-        if (se && window.__demoMeta) se.user.user_metadata = window.__demoMeta;
+        const s = lees();
+        if (se && s.meta) se.user.user_metadata = s.meta;
         return { data: { session: se }, error: null };
       },
       resetPasswordForEmail: () => ok({}),

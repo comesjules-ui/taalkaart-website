@@ -73,7 +73,7 @@
       });
       if (error) return melding(fout(error), true);
       if (data.session) return laad();
-      melding("Bijna klaar. Kijk in je mailbox en klik op de link om je e-mailadres te bevestigen. Geen mail? Kijk ook bij de ongewenste berichten.");
+      melding("Bijna klaar. Je krijgt een e-mail: klik op de link om je e-mailadres te bevestigen. Geen mail? Kijk ook bij de ongewenste berichten. Daarna kijken we je aanvraag na, en je krijgt zo snel mogelijk een antwoord.");
     });
   });
 
@@ -118,8 +118,9 @@
     if (data) return data;
     // de eerste keer na de bevestiging: de gegevens uit het formulier
     const m = gebruiker.user_metadata || {};
-    const rij = { naam: (m.naam || "").trim(), school: (m.school || "").trim(), niveau: m.niveau || "Andere", bericht: (m.bericht || "").trim() };
-    if (rij.naam.length < 2 || rij.school.length < 2 || rij.bericht.length < 10) return null;
+    // alleen de naam is verplicht; school, niveau en bericht mogen leeg (Jules, 28/12/2026)
+    const rij = { naam: (m.naam || "").trim(), school: (m.school || "").trim(), niveau: m.niveau || "", bericht: (m.bericht || "").trim() };
+    if (rij.naam.length < 2) return null;
     const { error } = await sb.from("leraren").insert(rij);
     if (error) {
       // afgesloten (26/12/2026): alleen de adressen die Jules toeliet

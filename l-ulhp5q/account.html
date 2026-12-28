@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#FBF8F3">
 <link rel="icon" href="../favicon.png">
 <link rel="stylesheet" href="../style.css?v=12">
-<link rel="stylesheet" href="leraren.css?v=1">
+<link rel="stylesheet" href="leraren.css?v=2">
 </head>
 <body>
 <header class="kop"><div class="wrap">
@@ -34,21 +34,24 @@
       <input id="n-naam" type="text" required minlength="2" maxlength="80" autocomplete="name">
       <label for="n-email">E-mailadres</label>
       <input id="n-email" type="email" required autocomplete="email">
-      <label for="n-school">School of organisatie</label>
-      <input id="n-school" type="text" required minlength="2" maxlength="120" autocomplete="organization">
-      <label for="n-niveau">Welk niveau geef je?</label>
-      <select id="n-niveau" required>
-        <option value="">Kies …</option>
-        <option>A1</option><option>A2</option><option>B1</option><option>B2</option>
-        <option value="Standaardtest">Standaardtest</option><option>Andere</option>
-      </select>
-      <label for="n-bericht">Vertel kort over je klas: waar en wanneer geef je les, en aan wie?</label>
-      <textarea id="n-bericht" required minlength="10" maxlength="600" rows="3" placeholder="bv. Ik geef les aan een klas 1.1 op dinsdagavond in een centrum voor volwassenen."></textarea>
       <label for="n-ww">Wachtwoord (minstens 8 tekens)</label>
       <input id="n-ww" type="password" required minlength="8" autocomplete="new-password">
+      <fieldset class="optioneel">
+        <legend>Vertel kort iets over je klas <span class="klein">(niet verplicht)</span></legend>
+        <label for="n-school">School of organisatie</label>
+        <input id="n-school" type="text" maxlength="120" autocomplete="organization">
+        <label for="n-niveau">Welk niveau geef je?</label>
+        <select id="n-niveau">
+          <option value="">Kies …</option>
+          <option>A1</option><option>A2</option><option>B1</option><option>B2</option>
+          <option value="Standaardtest">Standaardtest</option><option>Andere</option>
+        </select>
+        <label for="n-bericht">Waar en wanneer geef je les, en aan wie?</label>
+        <textarea id="n-bericht" maxlength="600" rows="3" placeholder="bv. Ik geef les aan een klas 1.1 op dinsdagavond in een centrum voor volwassenen."></textarea>
+      </fieldset>
       <label class="vink"><input id="n-ok" type="checkbox" required><span>Ik las het <a href="../privacy.html" target="_blank" rel="noopener">privacybeleid</a>.</span></label>
       <div class="rij"><button class="knop" type="submit">Maak mijn account</button></div>
-      <p class="klein">Je krijgt een mail om je e-mailadres te bevestigen. Taalkaart voor leraren is alleen voor leraren Nederlands: we kijken elke aanvraag na, en je krijgt binnen een paar dagen een mail. Het account is gratis.</p>
+      <p class="klein">Je krijgt een e-mail om je e-mailadres te bevestigen. We kijken je aanvraag na: je krijgt zo snel mogelijk een antwoord. Daarna maak je je klassen, met de QR-codes voor je cursisten. Het account is gratis.</p>
     </form>
 
     <form id="f-in" class="paneel" hidden>
@@ -71,7 +74,7 @@
   <!-- ── Aangemeld, maar nog niet goedgekeurd ──────────────────────────────────────── -->
   <div id="v-wacht" class="paneel" hidden>
     <h2 id="wacht-kop">We kijken je aanvraag na</h2>
-    <p id="wacht-tekst">Bedankt. Taalkaart voor leraren is alleen voor leraren Nederlands. Daarom kijken we elke aanvraag na. Je krijgt binnen een paar dagen een mail.</p>
+    <p id="wacht-tekst">Bedankt. Taalkaart voor leraren is alleen voor leraren Nederlands. Daarom kijken we elke aanvraag na. Je krijgt zo snel mogelijk een antwoord. Daarna maak je hier je klassen, met de QR-codes voor je cursisten.</p>
     <p><button class="link" type="button" id="uitloggen2">Afmelden</button></p>
   </div>
 
@@ -157,9 +160,10 @@
         <label for="g-naam">Je naam</label>
         <input id="g-naam" type="text" required minlength="2" maxlength="80">
         <label for="g-school">School of organisatie</label>
-        <input id="g-school" type="text" required minlength="2" maxlength="120">
+        <input id="g-school" type="text" maxlength="120">
         <label for="g-niveau">Niveau</label>
-        <select id="g-niveau" required>
+        <select id="g-niveau">
+          <option value="">Niet ingevuld</option>
           <option>A1</option><option>A2</option><option>B1</option><option>B2</option>
           <option value="Standaardtest">Standaardtest</option><option>Andere</option>
         </select>
@@ -184,6 +188,6 @@
 <script src="qrcode-1.4.4.js"></script>
 <script src="config.js?v=1"></script>
 <script src="themas.js?v=1"></script>
-<script src="leraren.js?v=1"></script>
+<script src="leraren.js?v=2"></script>
 </body>
 </html>
