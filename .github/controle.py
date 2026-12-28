@@ -55,6 +55,9 @@ def main():
             p.feed(tekst)
             paginas[pad] = p
     fout = []
+    # De aanmeldpagina voor leraren hoort niet in Google (noindex), maar de pagina Leraren mag ernaar linken
+    # zodra Jules de accounts opent (branch leraren-open, 28/12/2026).
+    OPEN_MAAR_NOINDEX = {"leraren/account.html"}
     verborgen = {pad for pad, p in paginas.items() if "noindex" in p.robots}
     for pad, p in paginas.items():
         for u in p.links:
@@ -65,7 +68,7 @@ def main():
                 continue
             if not os.path.exists(doel):
                 fout.append(f"{pad}: dode link naar {u}")
-            elif doel in verborgen and pad not in verborgen and pad != "404.html":
+            elif doel in verborgen and pad not in verborgen and pad != "404.html" and doel not in OPEN_MAAR_NOINDEX:
                 fout.append(f"{pad}: een openbare pagina linkt naar de verborgen pagina {doel}")
         for u in p.talen:
             doel = pad_van(u)
