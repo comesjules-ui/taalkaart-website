@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Taalkaart · Video</title>
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#FBF8F3">
+<link rel="icon" href="../favicon.png">
+<link rel="stylesheet" href="../style.css?v=11">
+<style>
+.kijk{max-width:460px;text-align:center} .kijk h1{font-size:30px;margin:.5em 0 .1em} .kijk .niv{color:var(--zacht);font-weight:700;margin:0 0 14px}
+.kijk video{display:block;width:100%;max-width:340px;aspect-ratio:9/16;margin:0 auto;border-radius:18px;background:#000}
+.kijk .knop{margin:16px 0 8px;border:0;cursor:pointer}
+</style>
+</head>
+<body>
+<header class="kop"><div class="wrap">
+  <a class="merk" href="../"><img src="../img/logo.png" alt=""><b>Taalkaart</b></a>
+</div></header>
+<main><div class="wrap kijk">
+  <div id="goed" hidden>
+    <h1 id="titel"></h1>
+    <p class="niv" id="niveau"></p>
+    <video id="video" controls playsinline preload="metadata"></video>
+    <p><button class="knop" type="button" id="groot">Groot afspelen</button></p>
+    <p class="lead">Kijk en luister. Oefen daarna dit thema in Taalkaart.</p>
+  </div>
+  <div id="fout" hidden>
+    <h1>We vinden deze video niet</h1>
+    <p class="lead">Vraag de link of de QR-code opnieuw aan je leraar.</p>
+  </div>
+</div></main>
+<script>
+(function () {
+  var $ = function (i) { return document.getElementById(i); };
+  var v = new URLSearchParams(location.search).get("v") || "";
+  function fout() { $("fout").hidden = false; }
+  if (!/^[a-z0-9]{9}$/.test(v)) return fout();
+  fetch(v + ".json").then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (d) {
+    $("titel").textContent = d.titel;
+    $("niveau").textContent = d.niveau + " · Thema " + d.nr;
+    document.title = "Taalkaart · " + d.titel;
+    var w = $("video"); w.poster = d.poster; w.src = d.mp4;
+    $("goed").hidden = false;
+    $("groot").addEventListener("click", function () {
+      w.play();
+      if (w.requestFullscreen) w.requestFullscreen(); else if (w.webkitEnterFullscreen) w.webkitEnterFullscreen();
+    });
+  }).catch(fout);
+})();
+</script>
+<script src="../meten.js?v=3" defer></script>
+</body>
+</html>
