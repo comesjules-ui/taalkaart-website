@@ -266,13 +266,47 @@
     vulTabel($("lesmateriaal"), window.TAALKAART_THEMAS || [], true);
     // A2 (27/12/2026): verborgen zolang A2 dicht is in de app
     const a2 = $("p-lesmateriaal-a2");
-    if (window.TAALKAART_A2_OPEN === true) {
+    const open = window.TAALKAART_A2_OPEN === true;
+    if (open || (await isVoorkijker())) {
       a2.hidden = false;
+      $("a2-alleen-jij").hidden = open;
       vulTabel($("lesmateriaal-a2"), window.TAALKAART_THEMAS_A2 || [], false);
     } else {
       a2.hidden = true;
       $("lesmateriaal-a2").replaceChildren();
     }
+  }
+
+  // Jules ziet A2 al voor het opengaat (31/12/2026): vergelijkt de SHA-256 van het e-mailadres met de lijst in themas.js
+  async function isVoorkijker() {
+    try {
+      const { data } = await sb.auth.getSession();
+      const email = data.session.user.email.trim().toLowerCase();
+      const h = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(email));
+      const hex = [...new Uint8Array(h)].map((b) => b.toString(16).padStart(2, "0")).join("");
+      return (window.TAALKAART_A2_VOORKIJKERS || []).includes(hex);
+    } catch { return false; }
+  }
+
+  // Een video uit de afgesloten opslag: bekijken in een nieuw tabblad (de link werkt een uur) of downloaden
+  function videoKnoppen(cel, pad) {
+    const kijk = document.createElement("button");
+    kijk.className = "link"; kijk.type = "button"; kijk.textContent = "Bekijk";
+    kijk.addEventListener("click", async () => {
+      const tab = window.open("", "_blank"); // meteen openen, anders houdt de browser het tegen
+      const { data, error } = await sb.storage.from("lesmateriaal").createSignedUrl(pad, 3600);
+      if (error || !data) { if (tab) tab.close(); return melding("Deze video staat er nog niet. Probeer het later opnieuw.", true); }
+      if (tab) tab.location.href = data.signedUrl; else location.href = data.signedUrl;
+    });
+    const laadKnop = document.createElement("button");
+    laadKnop.className = "link"; laadKnop.type = "button"; laadKnop.textContent = "Download"; laadKnop.style.marginLeft = "12px";
+    laadKnop.addEventListener("click", async () => {
+      const { data, error } = await sb.storage.from("lesmateriaal").createSignedUrl(pad, 600, { download: true });
+      if (error || !data) return melding("Deze video staat er nog niet. Probeer het later opnieuw.", true);
+      location.href = data.signedUrl;
+    });
+    cel.style.whiteSpace = "nowrap";
+    cel.append(kijk, laadKnop);
   }
 
   function vulTabel(tb, themas, metVideo) {
@@ -294,6 +328,7 @@
         });
         c.append(knop);
       }
+      if (t.video) { videoKnoppen(td(), t.video); tb.append(tr); continue; }
       if (!metVideo) { tb.append(tr); continue; }
       const v = td();
       const kijk = document.createElement("a");

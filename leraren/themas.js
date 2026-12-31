@@ -22,19 +22,21 @@ window.TAALKAART_VIDEO = (nr) => `https://taalkaart.be/v-vmuapl36/#thema-${nr}`;
 // A2 (27/12/2026): het lesmateriaal staat klaar, maar blijft verborgen zolang A2 dicht is in de app.
 // Zet TAALKAART_A2_OPEN pas op true als Jules A2 opent. de bordpresentaties staan sinds 28/12/2026 als PowerPoint in de opslag.
 window.TAALKAART_A2_OPEN = false;
+// Wie A2 al ziet voor het opengaat (alleen Jules, 31/12/2026): SHA-256 van het e-mailadres in kleine letters.
+window.TAALKAART_A2_VOORKIJKERS = ["0832c2ac12d4f97ac5886b2fe2103bc09e769599d219f3b0a9e8cb595886f9cf", "42a7122384ba78812b793b6ccb4d410a962aa7c47f59d536d74f92eb7662adcc"];
 window.TAALKAART_THEMAS_A2 = [
-  { nr: 1, titel: "De grootste", lesfiche: "a2/thema-01-lesfiche.pdf", bord: "a2/thema-01-bordpresentatie.pptx", cursist: "a2/thema-01-cursist.pdf" },
-  { nr: 2, titel: "Familie", lesfiche: "a2/thema-02-lesfiche.pdf", bord: "a2/thema-02-bordpresentatie.pptx", cursist: "a2/thema-02-cursist.pdf" },
-  { nr: 3, titel: "In de winkel", lesfiche: "a2/thema-03-lesfiche.pdf", bord: "a2/thema-03-bordpresentatie.pptx", cursist: "a2/thema-03-cursist.pdf" },
-  { nr: 4, titel: "De woning", lesfiche: "a2/thema-04-lesfiche.pdf", bord: "a2/thema-04-bordpresentatie.pptx", cursist: "a2/thema-04-cursist.pdf" },
-  { nr: 5, titel: "De kleding", lesfiche: "a2/thema-05-lesfiche.pdf", bord: "a2/thema-05-bordpresentatie.pptx", cursist: "a2/thema-05-cursist.pdf" },
-  { nr: 6, titel: "Mag dat?", lesfiche: "a2/thema-06-lesfiche.pdf", bord: "a2/thema-06-bordpresentatie.pptx", cursist: "a2/thema-06-cursist.pdf" },
-  { nr: 7, titel: "Op vakantie", lesfiche: "a2/thema-07-lesfiche.pdf", bord: "a2/thema-07-bordpresentatie.pptx", cursist: "a2/thema-07-cursist.pdf" },
-  { nr: 8, titel: "Openbaar vervoer", lesfiche: "a2/thema-08-lesfiche.pdf", bord: "a2/thema-08-bordpresentatie.pptx", cursist: "a2/thema-08-cursist.pdf" },
-  { nr: 9, titel: "Een afspraak verzetten", lesfiche: "a2/thema-09-lesfiche.pdf", bord: "a2/thema-09-bordpresentatie.pptx", cursist: "a2/thema-09-cursist.pdf" },
-  { nr: 10, titel: "Wat moet ik doen?", lesfiche: "a2/thema-10-lesfiche.pdf", bord: "a2/thema-10-bordpresentatie.pptx", cursist: "a2/thema-10-cursist.pdf" },
-  { nr: 11, titel: "Op restaurant", lesfiche: "a2/thema-11-lesfiche.pdf", bord: "a2/thema-11-bordpresentatie.pptx", cursist: "a2/thema-11-cursist.pdf" },
-  { nr: 12, titel: "Wat is er gebeurd?", lesfiche: "a2/thema-12-lesfiche.pdf", bord: "a2/thema-12-bordpresentatie.pptx", cursist: "a2/thema-12-cursist.pdf" },
-  { nr: 13, titel: "Ik vind …", lesfiche: "a2/thema-13-lesfiche.pdf", bord: "a2/thema-13-bordpresentatie.pptx", cursist: "a2/thema-13-cursist.pdf" },
-  { nr: 14, titel: "Op het gemeentehuis en bij de bank", lesfiche: "a2/thema-14-lesfiche.pdf", bord: "a2/thema-14-bordpresentatie.pptx", cursist: "a2/thema-14-cursist.pdf" },
+  { nr: 1, titel: "De grootste", lesfiche: "a2/thema-01-lesfiche.pdf", bord: "a2/thema-01-bordpresentatie.pptx", cursist: "a2/thema-01-cursist.pdf", video: "a2/thema-01-video.mp4" },
+  { nr: 2, titel: "Familie", lesfiche: "a2/thema-02-lesfiche.pdf", bord: "a2/thema-02-bordpresentatie.pptx", cursist: "a2/thema-02-cursist.pdf", video: "a2/thema-02-video.mp4" },
+  { nr: 3, titel: "In de winkel", lesfiche: "a2/thema-03-lesfiche.pdf", bord: "a2/thema-03-bordpresentatie.pptx", cursist: "a2/thema-03-cursist.pdf", video: "a2/thema-03-video.mp4" },
+  { nr: 4, titel: "De woning", lesfiche: "a2/thema-04-lesfiche.pdf", bord: "a2/thema-04-bordpresentatie.pptx", cursist: "a2/thema-04-cursist.pdf", video: "a2/thema-04-video.mp4" },
+  { nr: 5, titel: "De kleding", lesfiche: "a2/thema-05-lesfiche.pdf", bord: "a2/thema-05-bordpresentatie.pptx", cursist: "a2/thema-05-cursist.pdf", video: "a2/thema-05-video.mp4" },
+  { nr: 6, titel: "Mag dat?", lesfiche: "a2/thema-06-lesfiche.pdf", bord: "a2/thema-06-bordpresentatie.pptx", cursist: "a2/thema-06-cursist.pdf", video: "a2/thema-06-video.mp4" },
+  { nr: 7, titel: "Op vakantie", lesfiche: "a2/thema-07-lesfiche.pdf", bord: "a2/thema-07-bordpresentatie.pptx", cursist: "a2/thema-07-cursist.pdf", video: "a2/thema-07-video.mp4" },
+  { nr: 8, titel: "Openbaar vervoer", lesfiche: "a2/thema-08-lesfiche.pdf", bord: "a2/thema-08-bordpresentatie.pptx", cursist: "a2/thema-08-cursist.pdf", video: "a2/thema-08-video.mp4" },
+  { nr: 9, titel: "Een afspraak verzetten", lesfiche: "a2/thema-09-lesfiche.pdf", bord: "a2/thema-09-bordpresentatie.pptx", cursist: "a2/thema-09-cursist.pdf", video: "a2/thema-09-video.mp4" },
+  { nr: 10, titel: "Wat moet ik doen?", lesfiche: "a2/thema-10-lesfiche.pdf", bord: "a2/thema-10-bordpresentatie.pptx", cursist: "a2/thema-10-cursist.pdf", video: "a2/thema-10-video.mp4" },
+  { nr: 11, titel: "Op restaurant", lesfiche: "a2/thema-11-lesfiche.pdf", bord: "a2/thema-11-bordpresentatie.pptx", cursist: "a2/thema-11-cursist.pdf", video: "a2/thema-11-video.mp4" },
+  { nr: 12, titel: "Wat is er gebeurd?", lesfiche: "a2/thema-12-lesfiche.pdf", bord: "a2/thema-12-bordpresentatie.pptx", cursist: "a2/thema-12-cursist.pdf", video: "a2/thema-12-video.mp4" },
+  { nr: 13, titel: "Ik vind …", lesfiche: "a2/thema-13-lesfiche.pdf", bord: "a2/thema-13-bordpresentatie.pptx", cursist: "a2/thema-13-cursist.pdf", video: "a2/thema-13-video.mp4" },
+  { nr: 14, titel: "Op het gemeentehuis en bij de bank", lesfiche: "a2/thema-14-lesfiche.pdf", bord: "a2/thema-14-bordpresentatie.pptx", cursist: "a2/thema-14-cursist.pdf", video: "a2/thema-14-video.mp4" },
 ];
