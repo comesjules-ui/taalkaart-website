@@ -263,19 +263,55 @@
 
   // ── Lesmateriaal per thema (26/12/2026): alleen voor goedgekeurde leraren, via een tijdelijke link ───────────
   async function lesmateriaal() {
-    vulTabel($("lesmateriaal"), window.TAALKAART_THEMAS || [], true);
+    vulTabel($("lesmateriaal"), window.TAALKAART_THEMAS || [], "A1");
     // A2 (27/12/2026): verborgen zolang A2 dicht is in de app
     const a2 = $("p-lesmateriaal-a2");
-    if (window.TAALKAART_A2_OPEN === true) {
+    const open = window.TAALKAART_A2_OPEN === true;
+    if (open || (await isVoorkijker())) {
       a2.hidden = false;
-      vulTabel($("lesmateriaal-a2"), window.TAALKAART_THEMAS_A2 || [], false);
+      $("a2-alleen-jij").hidden = open;
+      vulTabel($("lesmateriaal-a2"), window.TAALKAART_THEMAS_A2 || [], "A2");
     } else {
       a2.hidden = true;
       $("lesmateriaal-a2").replaceChildren();
     }
   }
 
-  function vulTabel(tb, themas, metVideo) {
+  // Jules ziet A2 al voor het opengaat (31/12/2026): vergelijkt de SHA-256 van het e-mailadres met de lijst in themas.js
+  async function isVoorkijker() {
+    try {
+      const { data } = await sb.auth.getSession();
+      const email = data.session.user.email.trim().toLowerCase();
+      const h = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(email));
+      const hex = [...new Uint8Array(h)].map((b) => b.toString(16).padStart(2, "0")).join("");
+      return (window.TAALKAART_A2_VOORKIJKERS || []).includes(hex);
+    } catch { return false; }
+  }
+
+  // De video van een thema delen met de klas (31/12/2026): QR-code, link, WhatsApp of een A4. De link gaat naar de
+  // kijkpagina voor cursisten, met alleen die ene video; de cursist heeft geen account nodig.
+  function toonDeel(t, niveau, paneelNa) {
+    const link = window.TAALKAART_DEEL(t);
+    const naam = `${niveau} · Thema ${t.nr} · ${t.titel}`;
+    qr($("deel-beeld"), link);
+    $("deel-titel").textContent = naam;
+    $("deel-link").textContent = link;
+    $("deel-a4").href = `video-a4.html?v=${niveau.toLowerCase()}-${t.nr}`;
+    $("deel-whatsapp").href = `https://wa.me/?text=${encodeURIComponent(`Bekijk de video van thema ${t.nr}, ${t.titel}: ${link}`)}`;
+    $("deel-kopie").onclick = async () => {
+      try {
+        await navigator.clipboard.writeText(link);
+        melding("De link van de video is gekopieerd. Je kan hem in de groep van je klas zetten.");
+      } catch {
+        melding("Kopiëren lukte niet. Selecteer de link naast de QR-code.", true);
+      }
+    };
+    paneelNa.after($("deel-paneel"));
+    $("deel-paneel").hidden = false;
+    $("deel-paneel").scrollIntoView({ block: "center", behavior: "smooth" });
+  }
+
+  function vulTabel(tb, themas, niveau) {
     tb.replaceChildren();
     for (const t of themas) {
       const tr = document.createElement("tr");
@@ -294,14 +330,16 @@
         });
         c.append(knop);
       }
-      if (!metVideo) { tb.append(tr); continue; }
       const v = td();
+      v.style.whiteSpace = "nowrap";
       const kijk = document.createElement("a");
-      kijk.href = window.TAALKAART_VIDEO(t.nr); kijk.target = "_blank"; kijk.rel = "noopener"; kijk.textContent = "Bekijk";
-      const qrA4 = document.createElement("a");
-      qrA4.href = `video-a4.html?t=${t.nr}`; qrA4.target = "_blank"; qrA4.rel = "noopener"; qrA4.textContent = "QR-code";
-      qrA4.style.marginLeft = "12px";
-      v.append(kijk, qrA4);
+      kijk.href = window.TAALKAART_DEEL(t); kijk.target = "_blank"; kijk.rel = "noopener"; kijk.textContent = "Bekijk";
+      const deel = document.createElement("button");
+      deel.className = "link"; deel.type = "button"; deel.textContent = "Deel"; deel.style.marginLeft = "12px";
+      deel.addEventListener("click", () => toonDeel(t, niveau, tb.closest(".tabelwrap")));
+      const down = document.createElement("a");
+      down.href = t.mp4; down.download = `Taalkaart - ${niveau} thema ${t.nr}.mp4`; down.textContent = "Download"; down.style.marginLeft = "12px";
+      v.append(kijk, deel, down);
       tb.append(tr);
     }
   }

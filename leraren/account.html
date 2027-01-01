@@ -127,7 +127,7 @@
 
     <div class="paneel" id="p-lesmateriaal">
       <h2>Lesmateriaal per thema</h2>
-      <p class="klein">Breng het thema aan in de les zoals jij wil: met de lesfiche, met de bordpresentatie, of met de video. Daarna oefenen de cursisten thuis in Taalkaart. Het blad voor cursisten (A4) geeft de woorden van het thema en wat ze thuis oefenen. Geef de QR-code van de video aan wie hem thuis opnieuw wil bekijken.</p>
+      <p class="klein">Breng het thema aan in de les zoals jij wil: met de lesfiche, met de bordpresentatie, of met de video. Daarna oefenen de cursisten thuis in Taalkaart. Het blad voor cursisten (A4) geeft de woorden van het thema en wat ze thuis oefenen. Met <b>Deel</b> stuur je de video naar je groep: met een QR-code of met een link. Je cursisten hebben geen account nodig en zien alleen die ene video.</p>
       <div class="tabelwrap"><table>
         <thead><tr><th>Thema</th><th>Lesfiche</th><th>Bordpresentatie</th><th>Voor cursisten</th><th>Video</th></tr></thead>
         <tbody id="lesmateriaal"></tbody>
@@ -135,11 +135,22 @@
       <p class="klein">Ook: <button class="link" type="button" data-pad="handleiding-leraren.pdf">Handleiding voor leraren (PDF)</button> · <button class="link" type="button" data-pad="standaardtest-lesfiche.pdf">Lesfiche standaardtest (PDF)</button></p>
     </div>
 
+    <div id="deel-paneel" class="qrbox" hidden>
+      <div id="deel-beeld"></div>
+      <div style="flex:1;min-width:260px">
+        <p class="label" id="deel-titel"></p>
+        <p class="klein">Je cursisten scannen de QR-code, of je stuurt de link door.</p>
+        <p class="rij"><button class="knop" type="button" id="deel-kopie">Kopieer de link</button><a class="knop zacht" id="deel-whatsapp" target="_blank" rel="noopener">WhatsApp</a><a class="knop zacht" id="deel-a4" target="_blank" rel="noopener">A4 om af te drukken</a></p>
+        <p class="klein" id="deel-link"></p>
+      </div>
+    </div>
+
     <div class="paneel" id="p-lesmateriaal-a2" hidden>
       <h2>Lesmateriaal A2</h2>
-      <p class="klein">Dezelfde opbouw als A1: de lesfiche voor jou, het blad voor cursisten met de woorden en wat ze thuis oefenen.</p>
+      <p class="klein" id="a2-alleen-jij" hidden><b>Alleen jij ziet dit blok.</b> Andere leraren zien A2 pas als het opengaat.</p>
+      <p class="klein">Dezelfde opbouw als A1: de lesfiche en de bordpresentatie voor je les, het blad voor cursisten en een video om in de klas te tonen of te delen met je groep.</p>
       <div class="tabelwrap"><table>
-        <thead><tr><th>Thema</th><th>Lesfiche</th><th>Bordpresentatie</th><th>Voor cursisten</th></tr></thead>
+        <thead><tr><th>Thema</th><th>Lesfiche</th><th>Bordpresentatie</th><th>Voor cursisten</th><th>Video</th></tr></thead>
         <tbody id="lesmateriaal-a2"></tbody>
       </table></div>
     </div>
@@ -189,7 +200,7 @@
 <script src="supabase-2.119.0.js"></script>
 <script src="qrcode-1.4.4.js"></script>
 <script src="config.js?v=1"></script>
-<script src="themas.js?v=1"></script>
-<script src="leraren.js?v=2"></script>
+<script src="themas.js?v=3"></script>
+<script src="leraren.js?v=4"></script>
 </body>
 </html>

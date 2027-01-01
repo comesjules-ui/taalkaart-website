@@ -42,14 +42,17 @@
   <button class="knop" type="button" onclick="print()">Afdrukken</button>
 </div>
 <script src="qrcode-1.4.4.js"></script>
-<script src="themas.js?v=1"></script>
+<script src="themas.js?v=3"></script>
 <script>
 (function () {
-  var nr = parseInt(new URLSearchParams(location.search).get("t") || "", 10);
-  var t = (window.TAALKAART_THEMAS || []).filter(function (x) { return x.nr === nr; })[0];
+  // ?v=a2-3 (31/12/2026) of het oude ?t=7 (A1)
+  var p = new URLSearchParams(location.search);
+  var m = /^(a1|a2)-(\d{1,2})$/.exec(p.get("v") || "a1-" + (p.get("t") || "")) || [];
+  var lijst = m[1] === "a2" ? window.TAALKAART_THEMAS_A2 : window.TAALKAART_THEMAS;
+  var t = (lijst || []).filter(function (x) { return x.nr === Number(m[2]); })[0];
   if (!t) { document.getElementById("klas").textContent = "Geen geldig thema."; return; }
-  document.getElementById("klas").textContent = "Thema " + t.nr + " · " + t.titel;
-  var q = qrcode(0, "M"); q.addData(window.TAALKAART_VIDEO(t.nr)); q.make();
+  document.getElementById("klas").textContent = (m[1] === "a2" ? "A2 · " : "") + "Thema " + t.nr + " · " + t.titel;
+  var q = qrcode(0, "M"); q.addData(window.TAALKAART_DEEL(t)); q.make();
   var img = document.createElement("img"); img.src = q.createDataURL(10, 2); img.alt = "QR-code naar de video";
   document.getElementById("qr").appendChild(img);
 })();
